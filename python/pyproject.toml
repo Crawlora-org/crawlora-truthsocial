@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-truthsocial"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Truth Social API. Access public accounts, posts, group timelines, video, and live-show discovery."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "truthsocial", "truth-social", "truthsocial-api", "truth-social-api", "truthsocial-scraper", "truth-social-scraper", "truthsocial-data", "truth-social-data", "truthsocial-public-accounts", "truthsocial-posts", "truthsocial-group-timelines", "truthsocial-video", "truthsocial-live-show-discovery"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=truthsocial-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=truthsocial-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-truthsocial"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_truthsocial"]
+
+[tool.setuptools.package-data]
+"crawlora_truthsocial" = ["py.typed", "*.pyi"]
