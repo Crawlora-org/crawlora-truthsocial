@@ -1,0 +1,967 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "truthsocial.ResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/truthsocial/account/lookup": {
+      "get": {
+        "description": "Returns one Truth Social account (display name, bio, avatar, header, follower, following and post counts, verification, website, location and every other upstream field) for a username, from truthsocial.com/api/v1/accounts/lookup.",
+        "operationId": "truthsocial-account-lookup",
+        "parameters": [
+          {
+            "description": "Truth Social username, such as realDonaldTrump (a leading @ is ignored).",
+            "in": "query",
+            "name": "acct",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up a Truth Social account by handle",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/account/statuses": {
+      "get": {
+        "description": "Returns a page of 20 of an account's public posts (truths and retruths), newest first, with media, cards, polls, quotes, group and engagement counts, from /api/v1/accounts/:id/statuses, optionally only pinned posts, only posts with media, without replies or only replies, as the signed-out profile page requests them; ad_zone and ad_indexes carry the page's advertising zone (pass it to truthsocial_ads) and the feed positions the web client fills with ads.",
+        "operationId": "truthsocial-account-statuses",
+        "parameters": [
+          {
+            "description": "Numeric Truth Social account id (from truthsocial_account_lookup).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Leave out replies when true (the profile's Truths tab).",
+            "in": "query",
+            "name": "exclude_replies",
+            "type": "boolean"
+          },
+          {
+            "description": "Only replies when true (the profile's Replies tab).",
+            "in": "query",
+            "name": "only_replies",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts with media attachments when true (the profile's Media tab).",
+            "in": "query",
+            "name": "only_media",
+            "type": "boolean"
+          },
+          {
+            "description": "Only the account's pinned posts when true.",
+            "in": "query",
+            "name": "pinned",
+            "type": "boolean"
+          },
+          {
+            "description": "Sent as true by the profile page; it does not change the posts a signed-out reader sees.",
+            "in": "query",
+            "name": "with_muted",
+            "type": "boolean"
+          },
+          {
+            "description": "Return posts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Truth Social account's posts",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/ads": {
+      "get": {
+        "description": "Returns the ads Truth Social's web client places in its feeds, each with its provider (gam, rumble or revcontent), the advertiser account, the ad card (title, description, image and link), the impression metrics and the sponsored post when there is one, from /api/v6/truth/ads, either the general set or the set for one feed's ad zone.",
+        "operationId": "truthsocial-ads",
+        "parameters": [
+          {
+            "description": "Ad zone of a feed, from the ad_zone field of truthsocial_account_statuses; omit for the general set.",
+            "in": "query",
+            "maximum": 100000000,
+            "minimum": 1,
+            "name": "zone",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the ads Truth Social shows in its feeds",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/group/lookup": {
+      "get": {
+        "description": "Returns one group (display name, note, avatar, header, member count, discoverability, owner, tags and every other upstream field) for its URL slug, from /api/v1/groups/lookup.",
+        "operationId": "truthsocial-group-lookup",
+        "parameters": [
+          {
+            "description": "Group slug from the group's URL, such as news.",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up a Truth Social group by slug",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/group/timeline": {
+      "get": {
+        "description": "Returns a page of a public group's posts, newest first, with authors, media and counts, from /api/v1/timelines/group/:id, as the group page loads them for a signed-out visitor; optionally only the group's pinned posts or only posts with media; ad_zone and ad_indexes are included when the page carries them.",
+        "operationId": "truthsocial-group-timeline",
+        "parameters": [
+          {
+            "description": "Numeric group id (the id field of truthsocial_group_lookup).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Only the group's pinned posts when true.",
+            "in": "query",
+            "name": "pinned",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts with media attachments when true (the group's Media tab).",
+            "in": "query",
+            "name": "only_media",
+            "type": "boolean"
+          },
+          {
+            "description": "Return posts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of posts, 1 to 20 (upstream default 20).",
+            "in": "query",
+            "maximum": 20,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Truth Social group's posts",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/instance": {
+      "get": {
+        "description": "Returns Truth Social's instance record (title, descriptions, contact email, languages, registration settings, configuration limits and rules), from /api/v1/instance.",
+        "operationId": "truthsocial-instance",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Truth Social's server description",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/landing/statuses": {
+      "get": {
+        "description": "Returns the featured posts Truth Social shows signed-out visitors on its landing page, with authors, media and counts, from /api/v1/landing/statuses.",
+        "operationId": "truthsocial-landing-statuses",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the posts on Truth Social's landing page",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/oembed": {
+      "get": {
+        "description": "Returns the oEmbed record (author name and URL, provider, embed HTML iframe, width, height and cache age) for a truthsocial.com post URL, from /api/oembed.",
+        "operationId": "truthsocial-oembed",
+        "parameters": [
+          {
+            "description": "Public URL of a post in the form https://truthsocial.com/@user/<post id>, such as https://truthsocial.com/@realDonaldTrump/117743183635170489.",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Maximum embed width in pixels (upstream default 600).",
+            "in": "query",
+            "maximum": 4000,
+            "minimum": 1,
+            "name": "maxwidth",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum embed height in pixels.",
+            "in": "query",
+            "maximum": 4000,
+            "minimum": 1,
+            "name": "maxheight",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the oEmbed card for a Truth Social post URL",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/status": {
+      "get": {
+        "description": "Returns one truth with its author, content, media, preview card, poll, quote, group and engagement counts, from /api/v1/statuses/:id.",
+        "operationId": "truthsocial-status",
+        "parameters": [
+          {
+            "description": "Numeric Truth Social post id (from an account's posts or the landing feed).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Truth Social post",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/subscription/plans": {
+      "get": {
+        "description": "Returns Truth Social's paid subscription plans (id, name, price, currency, billing interval, display and monthly-equivalent prices and every other upstream field), from /api/v1/subscriptions/plans.",
+        "operationId": "truthsocial-subscription-plans",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Truth Social's subscription plans",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/tv/live-shows": {
+      "get": {
+        "description": "Returns the Truth Social TV channels with their logo images and the program now airing on each (title, description, start and end time), from /api/v1/tv/live_shows.",
+        "operationId": "truthsocial-tv-live-shows",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Truth Social TV channels and current shows",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/video": {
+      "get": {
+        "description": "Returns the playback record of a video attached to a Truth Social post (video id, duration, width, height and the renditions under assets, each with quality, URL, width and height), from /api/v1/truth/videos/:id, for the external_video_id of a post's video media attachment.",
+        "operationId": "truthsocial-video",
+        "parameters": [
+          {
+            "description": "external_video_id of a video media attachment (from truthsocial_status, truthsocial_account_statuses or truthsocial_video_statuses), such as v7hblnm.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the playback renditions of a Truth Social video",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    },
+    "/truthsocial/video/statuses": {
+      "get": {
+        "description": "Returns one video post (author, video media attachment, content and counts) from Truth Social's vertical video player feed at /api/v1/video/statuses, either the site-wide feed or one account's or one group's videos; its next_status field links the following video, and passing this post's id as max_id with the same source reads it.",
+        "operationId": "truthsocial-video-statuses",
+        "parameters": [
+          {
+            "description": "Feed to read: global (the site-wide video feed, the default), account:<account id> (one account's videos) or group:<group id> (one group's videos).",
+            "in": "query",
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "description": "Return the video after this post id; pass the id of the previous result.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/truthsocial.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the next video post in a Truth Social video feed",
+        "tags": [
+          "truthsocial"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "truthsocial"
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "platform": "truthsocial",
+  "operationCount": 13,
+  "operationIds": [
+    "truthsocial-account-lookup",
+    "truthsocial-account-statuses",
+    "truthsocial-ads",
+    "truthsocial-group-lookup",
+    "truthsocial-group-timeline",
+    "truthsocial-instance",
+    "truthsocial-landing-statuses",
+    "truthsocial-oembed",
+    "truthsocial-status",
+    "truthsocial-subscription-plans",
+    "truthsocial-tv-live-shows",
+    "truthsocial-video",
+    "truthsocial-video-statuses"
+  ],
+  "methods": {
+    "account_lookup": "truthsocial-account-lookup",
+    "account_statuses": "truthsocial-account-statuses",
+    "ads": "truthsocial-ads",
+    "group_lookup": "truthsocial-group-lookup",
+    "group_timeline": "truthsocial-group-timeline",
+    "instance": "truthsocial-instance",
+    "landing_statuses": "truthsocial-landing-statuses",
+    "oembed": "truthsocial-oembed",
+    "status": "truthsocial-status",
+    "subscription_plans": "truthsocial-subscription-plans",
+    "tv_live_shows": "truthsocial-tv-live-shows",
+    "video": "truthsocial-video",
+    "video_statuses": "truthsocial-video-statuses"
+  },
+  "operations": {
+    "truthsocial-account-lookup": {
+      "id": "truthsocial-account-lookup",
+      "method": "GET",
+      "path": "/truthsocial/account/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "acct",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Truth Social username, such as realDonaldTrump (a leading @ is ignored).",
+          "in": "query",
+          "name": "acct",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-account-statuses": {
+      "id": "truthsocial-account-statuses",
+      "method": "GET",
+      "path": "/truthsocial/account/statuses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "exclude_replies",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "only_replies",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "only_media",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "pinned",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "with_muted",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Truth Social account id (from truthsocial_account_lookup).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Leave out replies when true (the profile's Truths tab).",
+          "in": "query",
+          "name": "exclude_replies",
+          "type": "boolean"
+        },
+        {
+          "description": "Only replies when true (the profile's Replies tab).",
+          "in": "query",
+          "name": "only_replies",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts with media attachments when true (the profile's Media tab).",
+          "in": "query",
+          "name": "only_media",
+          "type": "boolean"
+        },
+        {
+          "description": "Only the account's pinned posts when true.",
+          "in": "query",
+          "name": "pinned",
+          "type": "boolean"
+        },
+        {
+          "description": "Sent as true by the profile page; it does not change the posts a signed-out reader sees.",
+          "in": "query",
+          "name": "with_muted",
+          "type": "boolean"
+        },
+        {
+          "description": "Return posts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-ads": {
+      "id": "truthsocial-ads",
+      "method": "GET",
+      "path": "/truthsocial/ads",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "zone",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ad zone of a feed, from the ad_zone field of truthsocial_account_statuses; omit for the general set.",
+          "in": "query",
+          "maximum": 100000000,
+          "minimum": 1,
+          "name": "zone",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-group-lookup": {
+      "id": "truthsocial-group-lookup",
+      "method": "GET",
+      "path": "/truthsocial/group/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Group slug from the group's URL, such as news.",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-group-timeline": {
+      "id": "truthsocial-group-timeline",
+      "method": "GET",
+      "path": "/truthsocial/group/timeline",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pinned",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "only_media",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric group id (the id field of truthsocial_group_lookup).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Only the group's pinned posts when true.",
+          "in": "query",
+          "name": "pinned",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts with media attachments when true (the group's Media tab).",
+          "in": "query",
+          "name": "only_media",
+          "type": "boolean"
+        },
+        {
+          "description": "Return posts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of posts, 1 to 20 (upstream default 20).",
+          "in": "query",
+          "maximum": 20,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-instance": {
+      "id": "truthsocial-instance",
+      "method": "GET",
+      "path": "/truthsocial/instance",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-landing-statuses": {
+      "id": "truthsocial-landing-statuses",
+      "method": "GET",
+      "path": "/truthsocial/landing/statuses",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-oembed": {
+      "id": "truthsocial-oembed",
+      "method": "GET",
+      "path": "/truthsocial/oembed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "maxwidth",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "maxheight",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public URL of a post in the form https://truthsocial.com/@user/<post id>, such as https://truthsocial.com/@realDonaldTrump/117743183635170489.",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Maximum embed width in pixels (upstream default 600).",
+          "in": "query",
+          "maximum": 4000,
+          "minimum": 1,
+          "name": "maxwidth",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum embed height in pixels.",
+          "in": "query",
+          "maximum": 4000,
+          "minimum": 1,
+          "name": "maxheight",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-status": {
+      "id": "truthsocial-status",
+      "method": "GET",
+      "path": "/truthsocial/status",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Truth Social post id (from an account's posts or the landing feed).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-subscription-plans": {
+      "id": "truthsocial-subscription-plans",
+      "method": "GET",
+      "path": "/truthsocial/subscription/plans",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-tv-live-shows": {
+      "id": "truthsocial-tv-live-shows",
+      "method": "GET",
+      "path": "/truthsocial/tv/live-shows",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-video": {
+      "id": "truthsocial-video",
+      "method": "GET",
+      "path": "/truthsocial/video",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "external_video_id of a video media attachment (from truthsocial_status, truthsocial_account_statuses or truthsocial_video_statuses), such as v7hblnm.",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "truthsocial-video-statuses": {
+      "id": "truthsocial-video-statuses",
+      "method": "GET",
+      "path": "/truthsocial/video/statuses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "source",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Feed to read: global (the site-wide video feed, the default), account:<account id> (one account's videos) or group:<group id> (one group's videos).",
+          "in": "query",
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "description": "Return the video after this post id; pass the id of the previous result.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

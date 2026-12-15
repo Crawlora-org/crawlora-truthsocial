@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/truthsocial",
+  "description": "PHP client for Crawlora's hosted Truth Social API. Access public accounts, posts, group timelines, video, and live-show discovery.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "truthsocial",
+    "truth-social",
+    "truthsocial-api",
+    "truth-social-api",
+    "truthsocial-scraper",
+    "truth-social-scraper",
+    "truthsocial-data",
+    "truth-social-data",
+    "truthsocial-public-accounts",
+    "truthsocial-posts",
+    "truthsocial-group-timelines",
+    "truthsocial-video",
+    "truthsocial-live-show-discovery"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Truthsocial\\": "src/Crawlora/Truthsocial/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Truthsocial\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=truthsocial-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-truthsocial",
+    "docs": "https://github.com/Crawlora-org/crawlora-truthsocial/blob/main/php/README.md"
+  }
+}
